@@ -1,3 +1,4 @@
+/** biome-ignore-all lint/suspicious/noConsole: temporary debugging */
 import { useQuery } from '@tanstack/react-query'
 import { createFileRoute, Link } from '@tanstack/react-router'
 
@@ -10,7 +11,7 @@ export const Route = createFileRoute('/(root)/')({
 function App() {
   const { serverApi } = Route.useRouteContext()
 
-  const { data } = useQuery({
+  const { data, refetch } = useQuery({
     queryKey: ['task1'],
     queryFn: serverApi.tasks.task1,
   })
@@ -21,6 +22,12 @@ function App() {
         <img src={Logo} alt="logo" width={200} />
         <h1 className="text-white text-3xl font-bold">Tauri + Bun</h1>
         <div>
+          <button
+            onClick={() => refetch().then(console.log)}
+            className="bg-blue-500 text-white px-4 py-2 rounded mb-4"
+          >
+            Retrigger Query
+          </button>
           <Link to="/dashboard" className="text-blue-500 block my-2">
             Go to Dashboard
           </Link>

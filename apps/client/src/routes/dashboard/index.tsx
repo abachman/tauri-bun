@@ -5,5 +5,5 @@ export const Route = createFileRoute('/dashboard/')({
 })
 
 function RouteComponent() {
-  return <h1 className="text-white font-3xl">Hello "/dashboard/"!</h1>
+  return <h1 className="text-white font-3xl">Hello <strong>DASHBOARD</strong>!</h1>
 }
